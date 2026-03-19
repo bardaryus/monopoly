@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Webpoly - Multiplayer Board Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <div id="app">
+        <!-- LOBBY SCREEN -->
+        <div id="screen-lobby" class="screen active">
+            <div class="glass-panel">
+                <h1 class="logo">🎲 Webpoly</h1>
+                <p class="subtitle">Arkadaşlarınla ticaret ve emlak oyunu</p>
+                
+                <div class="input-group">
+                    <label>Kullanıcı Adın</label>
+                    <input type="text" id="input-name" placeholder="Adını gir..." maxlength="12">
+                </div>
+
+                <div class="mode-selection" id="mode-selection-screen">
+                    <div class="action-cards">
+                        <div class="action-card" id="btn-create-room">
+                            <h3>Oda Kur (Host)</h3>
+                            <p>Arkadaşlarınla oynamak için bir oda oluştur.</p>
+                            <button class="primary-btn">Oluştur</button>
+                        </div>
+                        <div class="action-card">
+                            <h3>Odaya Katıl</h3>
+                            <p>Kod ile katıl.</p>
+                            <input type="text" id="input-room-code" placeholder="Oda Kodu" autocomplete="off">
+                            <button class="secondary-btn" id="btn-join-room">Katıl</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="lobby-error" class="error-msg"></div>
+            </div>
+        </div>
+
+        <!-- WAITING ROOM SCREEN -->
+        <div id="screen-waiting" class="screen">
+            <div class="glass-panel">
+                <h2>Bekleme Odası</h2>
+                <div class="room-code-display">
+                    Oda Kodu: <span id="display-room-code">----</span>
+                    <button id="btn-copy-code" title="Kodu Kopyala">📋</button>
+                </div>
+                
+                <div class="player-list-container">
+                    <h3>Oyuncular (<span id="player-count">0</span>/6)</h3>
+                    <ul id="waiting-player-list">
+                        <!-- li elements -->
+                    </ul>
+                </div>
+
+                <div class="waiting-actions">
+                    <p id="waiting-status" class="status-msg">Diğer oyuncular bekleniyor...</p>
+                    <button id="btn-start-game" class="primary-btn hidden">Oyunu Başlat</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div id="screen-game" class="screen">
+            <div class="game-layout">
+                <!-- Players Sidebar -->
+                <div class="players-sidebar" id="players-sidebar">
+                    <!-- Player infos injected here -->
+                </div>
+
+                <!-- Board Area -->
+                <div class="board-container">
+                    <div class="board" id="board">
+                        <!-- Board squares injected dynamically -->
+                    </div>
+                    
+                    <div class="dice-overlay hidden" id="dice-overlay">
+                        <div class="dice-container">
+                            <div class="die" id="die1">🎲</div>
+                            <div class="die" id="die2">🎲</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Panel -->
+                <div class="action-panel">
+                    <div id="turn-indicator" class="turn-indicator">Sıra Bekleniyor...</div>
+                    <div class="action-buttons">
+                        <button id="btn-roll-dice" class="primary-btn hidden" disabled>🎲 Zar At</button>
+                        <button id="btn-end-turn" class="secondary-btn hidden" disabled>Turunu Bitir</button>
+                    </div>
+                    
+                    <div id="dice-result" class="dice-result hidden">
+                        Zar: <span id="dice-value">0</span>
+                    </div>
+
+                    <div id="action-prompt" class="action-prompt hidden">
+                        <h4 id="prompt-title">Esenyurt</h4>
+                        <p id="prompt-desc">Fiyat: 1500₺</p>
+                        <div class="prompt-buttons">
+                            <button id="btn-buy" class="success-btn">Satın Al</button>
+                            <button id="btn-upgrade" class="success-btn hidden">Seviye Atlat</button>
+                            <button id="btn-pass" class="danger-btn">Pas Geç</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <!-- Messages -->
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" id="chat-input" placeholder="Mesaj Gönder..." maxlength="60">
+                            <button id="btn-send-chat" class="primary-btn" style="padding: 10px 15px;">Gönder</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- END SCREEN -->
+        <div id="screen-end" class="screen">
+            <div class="glass-panel end-panel">
+                <h1 id="end-title">Oyun Bitti!</h1>
+                <p id="end-subtitle">Kazanan: Yükleniyor...</p>
+                <div class="trophy-image" style="font-size: 5rem; margin: 20px 0;">🏆</div>
+                <button id="btn-leave" class="secondary-btn">Ana Menüye Dön</button>
+            </div>
+        </div>
+
+        <!-- CARD OVERLAY (Modal) -->
+        <div id="card-overlay" class="modal-overlay hidden">
+            <div id="card-display" class="card-display">
+                <h4 id="card-type">Ceza Kartı</h4>
+                <p id="card-text">Bugün ofiste kahveler senden. 50₺ öde.</p>
+                <div id="card-amount" class="card-amount">-50₺</div>
+                <button id="btn-card-ok" class="primary-btn">Tamam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
