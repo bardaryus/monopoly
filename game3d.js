@@ -181,7 +181,7 @@ function handleClientMessage(peerId, message) {
         if      (message.type === 'ROLL_DICE')       processDiceRoll();
         else if (message.type === 'END_TURN')         nextTurn();
         else if (message.type === 'BUY_PROPERTY')     processBuyProperty();
-        else if (message.type === 'PASS_PROPERTY')    broadcastState();
+        else if (message.type === 'PASS_PROPERTY')    processPassProperty();
         else if (message.type === 'UPGRADE_PROPERTY') processUpgradeProperty();
         else if (message.type === 'CARD_OK') {
             const cur2 = gameState.players[gameState.turnIndex];
@@ -342,6 +342,13 @@ function processBuyProperty() {
     } else {
         broadcastChat(`❌ Yeterli para yok.`, 'Sistem');
     }
+    player.pendingAction = null;
+    broadcastState();
+}
+
+function processPassProperty() {
+    // Oyuncu pas geçti: pendingAction temizle, turu bitirebilir hale getir
+    const player = gameState.players[gameState.turnIndex];
     player.pendingAction = null;
     broadcastState();
 }

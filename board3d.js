@@ -4,48 +4,48 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 // ============================================================
 //  BOARD DATA (40 squares — curated landmark images)
-// ============================================================
+// =========================================================// Landmark görseli yüklenemezse emoji fallback kullanılır
 export const BOARD_SQUARES = [
-    { id: 0,  name: "BAŞLANGIÇ",       type: "start",    color: "#22c55e",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Golden_Horn_metro_bridge_and_S%C3%BCleymaniye_mosque%2C_Istanbul.jpg/640px-Golden_Horn_metro_bridge_and_S%C3%BCleymaniye_mosque%2C_Istanbul.jpg" },
-    { id: 1,  name: "Kasımpaşa",       type: "property", color: "#a16207",  price: 60,   landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Kasimpasa_istanbul.jpg/640px-Kasimpasa_istanbul.jpg" },
-    { id: 2,  name: "Kamu Fonu",       type: "chest",    color: "#86efac",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/1_lira_1927.jpg/640px-1_lira_1927.jpg" },
-    { id: 3,  name: "Dolapdere",       type: "property", color: "#a16207",  price: 60,   landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Dolapdere_02.jpg/640px-Dolapdere_02.jpg" },
-    { id: 4,  name: "Gelir Vergisi",   type: "tax",      color: "#94a3b8",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Tax_revenue_as_%25GDP.png/640px-Tax_revenue_as_%25GDP.png" },
-    { id: 5,  name: "Haydarpaşa Garı", type: "transit",  color: "#1e293b",  price: 200,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Haydarpasa_train_station.jpg/640px-Haydarpasa_train_station.jpg" },
-    { id: 6,  name: "Sultanahmet",     type: "property", color: "#3b82f6",  price: 100,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/BlueYellow.jpg/640px-BlueYellow.jpg" },
-    { id: 7,  name: "Şans Kartı",      type: "chance",   color: "#f87171",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Playing_card_diamond_A.svg/640px-Playing_card_diamond_A.svg.png" },
-    { id: 8,  name: "Karaköy",         type: "property", color: "#3b82f6",  price: 100,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Galata_tower_and_Kat%C3%B6relerin_mahallesi.jpg/640px-Galata_tower_and_Kat%C3%B6relerin_mahallesi.jpg" },
-    { id: 9,  name: "Sirkeci",         type: "property", color: "#3b82f6",  price: 120,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Sirkeci_tren_gari_interior.jpg/640px-Sirkeci_tren_gari_interior.jpg" },
-    { id: 10, name: "Hapishane",       type: "jail",     color: "#fb923c",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Monopoly_board_jail.jpg/640px-Monopoly_board_jail.jpg" },
-    { id: 11, name: "Esenyurt",        type: "property", color: "#c026d3",  price: 140,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Esenyurt_istanbul.jpg/640px-Esenyurt_istanbul.jpg" },
-    { id: 12, name: "Elektrik Şirketi",type: "property", color: "#eab308",  price: 150,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Electricity_distribution.jpg/640px-Electricity_distribution.jpg" },
-    { id: 13, name: "Şirinevler",      type: "property", color: "#c026d3",  price: 140,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bak%C4%B1rk%C3%B6y.jpg/640px-Bak%C4%B1rk%C3%B6y.jpg" },
-    { id: 14, name: "Halkalı",         type: "property", color: "#c026d3",  price: 160,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Halkali_metro_station.jpg/640px-Halkali_metro_station.jpg" },
-    { id: 15, name: "Sirkeci İskelesi",type: "transit",  color: "#1e293b",  price: 200,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Eminonu_ferry_pier.jpg/640px-Eminonu_ferry_pier.jpg" },
-    { id: 16, name: "Beylikdüzü",      type: "property", color: "#f97316",  price: 180,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Beylikduzu_marina.jpg/640px-Beylikduzu_marina.jpg" },
-    { id: 17, name: "Kamu Fonu",       type: "chest",    color: "#86efac",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/1_lira_1927.jpg/640px-1_lira_1927.jpg" },
-    { id: 18, name: "Avcılar",         type: "property", color: "#f97316",  price: 180,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/B%C3%BCy%C3%BCk%C3%A7ekmece_lake.jpg/640px-B%C3%BCy%C3%BCk%C3%A7ekmece_lake.jpg" },
-    { id: 19, name: "Küçükçekmece",   type: "property", color: "#f97316",  price: 200,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Kucukcekmece_lake.jpg/640px-Kucukcekmece_lake.jpg" },
-    { id: 20, name: "Ücretsiz Otopark",type: "parking",  color: "#64748b",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Automotive_free_parking.jpg/640px-Automotive_free_parking.jpg" },
-    { id: 21, name: "Kars",            type: "property", color: "#ef4444",  price: 220,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Kars_Kalesi.jpg/640px-Kars_Kalesi.jpg" },
-    { id: 22, name: "Şans Kartı",      type: "chance",   color: "#f87171",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Playing_card_diamond_A.svg/640px-Playing_card_diamond_A.svg.png" },
-    { id: 23, name: "Sivas",           type: "property", color: "#ef4444",  price: 220,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Sivas_il_merkezi.jpg/640px-Sivas_il_merkezi.jpg" },
-    { id: 24, name: "Erzurum",         type: "property", color: "#ef4444",  price: 240,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Erzurum_kalesi.jpg/640px-Erzurum_kalesi.jpg" },
-    { id: 25, name: "Kadıköy İskelesi",type: "transit",  color: "#1e293b",  price: 200,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Karakoy_to_Kadikoy_ferry.jpg/640px-Karakoy_to_Kadikoy_ferry.jpg" },
-    { id: 26, name: "Bostancı",        type: "property", color: "#eab308",  price: 260,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Bostanci_marina.jpg/640px-Bostanci_marina.jpg" },
-    { id: 27, name: "Sular İdaresi",   type: "property", color: "#eab308",  price: 150,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Istanbul_water_tower.jpg/640px-Istanbul_water_tower.jpg" },
-    { id: 28, name: "Üsküdar",         type: "property", color: "#eab308",  price: 260,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Uskudar_pier.jpg/640px-Uskudar_pier.jpg" },
-    { id: 29, name: "Kadıköy",         type: "property", color: "#eab308",  price: 280,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Kadikoy_market.jpg/640px-Kadikoy_market.jpg" },
-    { id: 30, name: "Hapise Git",      type: "gotojail", color: "#fb923c",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Go_to_jail_monopoly.jpg/640px-Go_to_jail_monopoly.jpg" },
-    { id: 31, name: "Nişantaşı",       type: "property", color: "#22c55e",  price: 300,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Nisantasi_abdi_ipekci.jpg/640px-Nisantasi_abdi_ipekci.jpg" },
-    { id: 32, name: "Teşvikiye",       type: "property", color: "#22c55e",  price: 300,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Tesv%C4%B1k%C4%B1ye_Camii_01.jpg/640px-Tesv%C4%B1k%C4%B1ye_Camii_01.jpg" },
-    { id: 33, name: "Kamu Fonu",       type: "chest",    color: "#86efac",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/1_lira_1927.jpg/640px-1_lira_1927.jpg" },
-    { id: 34, name: "Bebek",           type: "property", color: "#22c55e",  price: 320,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Bebek_bay.jpg/640px-Bebek_bay.jpg" },
-    { id: 35, name: "Boğaziçi Köprüsü",type: "transit",  color: "#1e293b",  price: 200,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Bosphorus_bridge_illuminated.jpg/640px-Bosphorus_bridge_illuminated.jpg" },
-    { id: 36, name: "Şans Kartı",      type: "chance",   color: "#f87171",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Playing_card_diamond_A.svg/640px-Playing_card_diamond_A.svg.png" },
-    { id: 37, name: "Beşiktaş",        type: "property", color: "#6366f1",  price: 350,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Vogelperspektive_Besiktas_BJK_stadyumu.jpg/640px-Vogelperspektive_Besiktas_BJK_stadyumu.jpg" },
-    { id: 38, name: "Lüks Vergisi",    type: "tax",      color: "#94a3b8",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Luxury_goods.jpg/640px-Luxury_goods.jpg" },
-    { id: 39, name: "Maslak",          type: "property", color: "#6366f1",  price: 400,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Maslak_as_seen_from_Tarabya_2.jpg/640px-Maslak_as_seen_from_Tarabya_2.jpg" },
+    { id: 0,  name: "BAŞLANGIÇ",        type: "start",    color: "#22c55e",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Golden_Horn_metro_bridge_and_S%C3%BCleymaniye_mosque%2C_Istanbul.jpg/640px-Golden_Horn_metro_bridge_and_S%C3%BCleymaniye_mosque%2C_Istanbul.jpg" },
+    { id: 1,  name: "Kasımpaşa",        type: "property", color: "#a16207",  price: 60,   landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Kasimpasa_istanbul.jpg/640px-Kasimpasa_istanbul.jpg" },
+    { id: 2,  name: "Kamu Fonu",        type: "chest",    color: "#16a34a",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Gold_coins.jpg/640px-Gold_coins.jpg",            icon: "💰" },
+    { id: 3,  name: "Dolapdere",        type: "property", color: "#a16207",  price: 60,   landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Dolapdere_02.jpg/640px-Dolapdere_02.jpg" },
+    { id: 4,  name: "Gelir Vergisi",    type: "tax",      color: "#475569",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Monopoly_board_tax.jpg/640px-Monopoly_board_tax.jpg",  icon: "💸" },
+    { id: 5,  name: "Haydarpaşa Garı",  type: "transit",  color: "#1e293b",  price: 200,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Haydarpasa_train_station.jpg/640px-Haydarpasa_train_station.jpg" },
+    { id: 6,  name: "Sultanahmet",      type: "property", color: "#3b82f6",  price: 100,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/BlueYellow.jpg/640px-BlueYellow.jpg" },
+    { id: 7,  name: "Şans Kartı",       type: "chance",   color: "#dc2626",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Playing_card_diamond_A.svg/640px-Playing_card_diamond_A.svg.png", icon: "🎲" },
+    { id: 8,  name: "Karaköy",          type: "property", color: "#3b82f6",  price: 100,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Galata_tower_and_Kat%C3%B6relerin_mahallesi.jpg/640px-Galata_tower_and_Kat%C3%B6relerin_mahallesi.jpg" },
+    { id: 9,  name: "Sirkeci",          type: "property", color: "#3b82f6",  price: 120,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Sirkeci_tren_gari_interior.jpg/640px-Sirkeci_tren_gari_interior.jpg" },
+    { id: 10, name: "Hapishane",        type: "jail",     color: "#ea580c",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Monopoly_board_jail.jpg/640px-Monopoly_board_jail.jpg",    icon: "🔒" },
+    { id: 11, name: "Esenyurt",         type: "property", color: "#c026d3",  price: 140,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Esenyurt_istanbul.jpg/640px-Esenyurt_istanbul.jpg" },
+    { id: 12, name: "Elektrik Şirketi", type: "property", color: "#ca8a04",  price: 150,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Electricity_distribution.jpg/640px-Electricity_distribution.jpg" },
+    { id: 13, name: "Şirinevler",       type: "property", color: "#c026d3",  price: 140,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bak%C4%B1rk%C3%B6y.jpg/640px-Bak%C4%B1rk%C3%B6y.jpg" },
+    { id: 14, name: "Halkalı",          type: "property", color: "#c026d3",  price: 160,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Halkali_metro_station.jpg/640px-Halkali_metro_station.jpg" },
+    { id: 15, name: "Sirkeci İskelesi", type: "transit",  color: "#1e293b",  price: 200,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Eminonu_ferry_pier.jpg/640px-Eminonu_ferry_pier.jpg" },
+    { id: 16, name: "Beylikdüzü",       type: "property", color: "#f97316",  price: 180,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Beylikduzu_marina.jpg/640px-Beylikduzu_marina.jpg" },
+    { id: 17, name: "Kamu Fonu",        type: "chest",    color: "#16a34a",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Gold_coins.jpg/640px-Gold_coins.jpg",            icon: "💰" },
+    { id: 18, name: "Avcılar",          type: "property", color: "#f97316",  price: 180,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/B%C3%BCy%C3%BCk%C3%A7ekmece_lake.jpg/640px-B%C3%BCy%C3%BCk%C3%A7ekmece_lake.jpg" },
+    { id: 19, name: "Küçükçekmece",    type: "property", color: "#f97316",  price: 200,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Kucukcekmece_lake.jpg/640px-Kucukcekmece_lake.jpg" },
+    { id: 20, name: "Ücretsiz Otopark", type: "parking",  color: "#475569",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Automotive_free_parking.jpg/640px-Automotive_free_parking.jpg", icon: "🅿️" },
+    { id: 21, name: "Kars",             type: "property", color: "#ef4444",  price: 220,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Kars_Kalesi.jpg/640px-Kars_Kalesi.jpg" },
+    { id: 22, name: "Şans Kartı",       type: "chance",   color: "#dc2626",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Playing_card_diamond_A.svg/640px-Playing_card_diamond_A.svg.png", icon: "🎲" },
+    { id: 23, name: "Sivas",            type: "property", color: "#ef4444",  price: 220,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Sivas_il_merkezi.jpg/640px-Sivas_il_merkezi.jpg" },
+    { id: 24, name: "Erzurum",          type: "property", color: "#ef4444",  price: 240,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Erzurum_kalesi.jpg/640px-Erzurum_kalesi.jpg" },
+    { id: 25, name: "Kadıköy İskelesi", type: "transit",  color: "#1e293b",  price: 200,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Karakoy_to_Kadikoy_ferry.jpg/640px-Karakoy_to_Kadikoy_ferry.jpg" },
+    { id: 26, name: "Bostancı",         type: "property", color: "#ca8a04",  price: 260,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Bostanci_marina.jpg/640px-Bostanci_marina.jpg" },
+    { id: 27, name: "Sular İdaresi",    type: "property", color: "#ca8a04",  price: 150,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Istanbul_water_tower.jpg/640px-Istanbul_water_tower.jpg" },
+    { id: 28, name: "Üsküdar",          type: "property", color: "#ca8a04",  price: 260,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Kiz_kulesi_istanbul_2007.jpg/640px-Kiz_kulesi_istanbul_2007.jpg" },
+    { id: 29, name: "Kadıköy",          type: "property", color: "#ca8a04",  price: 280,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Kadikoy_market.jpg/640px-Kadikoy_market.jpg" },
+    { id: 30, name: "Hapise Git",       type: "gotojail", color: "#ea580c",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Monopoly_board_jail.jpg/640px-Monopoly_board_jail.jpg",    icon: "🚔" },
+    { id: 31, name: "Nişantaşı",        type: "property", color: "#22c55e",  price: 300,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Nisantasi_abdi_ipekci.jpg/640px-Nisantasi_abdi_ipekci.jpg" },
+    { id: 32, name: "Teşvikiye",        type: "property", color: "#22c55e",  price: 300,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Tesv%C4%B1k%C4%B1ye_Camii_01.jpg/640px-Tesv%C4%B1k%C4%B1ye_Camii_01.jpg" },
+    { id: 33, name: "Kamu Fonu",        type: "chest",    color: "#16a34a",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Gold_coins.jpg/640px-Gold_coins.jpg",            icon: "💰" },
+    { id: 34, name: "Bebek",            type: "property", color: "#22c55e",  price: 320,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Bebek_bay.jpg/640px-Bebek_bay.jpg" },
+    { id: 35, name: "Boğaziçi Köprüsü", type: "transit",  color: "#1e293b",  price: 200,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Bosphorus_bridge_illuminated.jpg/640px-Bosphorus_bridge_illuminated.jpg" },
+    { id: 36, name: "Şans Kartı",       type: "chance",   color: "#dc2626",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Playing_card_diamond_A.svg/640px-Playing_card_diamond_A.svg.png", icon: "🎲" },
+    { id: 37, name: "Beşiktaş",         type: "property", color: "#6366f1",  price: 350,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Vogelperspektive_Besiktas_BJK_stadyumu.jpg/640px-Vogelperspektive_Besiktas_BJK_stadyumu.jpg" },
+    { id: 38, name: "Lüks Vergisi",     type: "tax",      color: "#475569",  price: null, landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Luxury_goods.jpg/640px-Luxury_goods.jpg",               icon: "💸" },
+    { id: 39, name: "Maslak",           type: "property", color: "#6366f1",  price: 400,  landmark: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Maslak_as_seen_from_Tarabya_2.jpg/640px-Maslak_as_seen_from_Tarabya_2.jpg" },
 ];
 
 export const PLAYER_COLORS = ['#ef4444','#3b82f6','#22c55e','#f59e0b','#a855f7','#f97316'];
@@ -236,72 +236,89 @@ function getBoardPosition(id) {
 // ============================================================
 function createCardTexture(sq) {
     return new Promise(resolve => {
-        const W = 256, H = 256;
+        // Daha yüksek DPI için 512x512 canvas
+        const W = 512, H = 512;
         const canvas = document.createElement('canvas');
         canvas.width = W; canvas.height = H;
         const ctx = canvas.getContext('2d');
 
-        // Background gradient
         const hex = sq.color || '#333';
         const r = parseInt(hex.slice(1,3),16);
         const g = parseInt(hex.slice(3,5),16);
         const b = parseInt(hex.slice(5,7),16);
-        const grd = ctx.createLinearGradient(0,0,0,H);
-        grd.addColorStop(0, `rgba(${r},${g},${b},0.95)`);
-        grd.addColorStop(1, `rgba(${Math.max(0,r-60)},${Math.max(0,g-60)},${Math.max(0,b-60)},1)`);
-        ctx.fillStyle = grd;
-        ctx.roundRect(0,0,W,H,18);
+
+        // Arka plan karanlık gradient
+        const bgGrd = ctx.createLinearGradient(0,0,0,H);
+        bgGrd.addColorStop(0, `rgba(${Math.min(255,r+20)},${Math.min(255,g+20)},${Math.min(255,b+20)},1)`);
+        bgGrd.addColorStop(1, `rgba(${Math.max(0,r-80)},${Math.max(0,g-80)},${Math.max(0,b-80)},1)`);
+        ctx.fillStyle = bgGrd;
+        ctx.roundRect(0,0,W,H,32);
         ctx.fill();
 
-        // Shadow
-        ctx.shadowColor = 'rgba(0,0,0,0.6)';
-        ctx.shadowBlur = 14;
-
-        // Color stripe at top
-        ctx.shadowBlur = 0;
+        // Üst renk şeridi (görsel yüksekliğin %18'i)
+        const stripeH = Math.round(H * 0.18);
         ctx.fillStyle = `rgba(${r},${g},${b},1)`;
-        ctx.roundRect(0,0,W,38,{upperLeft:18,upperRight:18,lowerLeft:0,lowerRight:0});
+        ctx.roundRect(0, 0, W, stripeH, {upperLeft:32, upperRight:32, lowerLeft:0, lowerRight:0});
         ctx.fill();
+
+        // Görsel alanı: şeritten hemen sonra, yazı alanından önce
+        const imgY  = stripeH + 6;
+        const txtH  = Math.round(H * 0.26);   // alt yazı bölgesi yüksekliği
+        const imgH  = H - imgY - txtH;
 
         const drawText = () => {
-            // Name
-            ctx.shadowColor = 'rgba(0,0,0,0.8)';
-            ctx.shadowBlur = 6;
+            // Alt yarı karanlık overlay — yazılar her zaman okunur
+            const ovGrd = ctx.createLinearGradient(0, H - txtH - 40, 0, H);
+            ovGrd.addColorStop(0, 'rgba(0,0,0,0)');
+            ovGrd.addColorStop(0.35, 'rgba(0,0,0,0.82)');
+            ovGrd.addColorStop(1,   'rgba(0,0,0,0.95)');
+            ctx.fillStyle = ovGrd;
+            ctx.fillRect(0, H - txtH - 40, W, txtH + 40);
+
+            // İsim yazısı — büyük, kalın, gölgeli
+            ctx.shadowColor = 'rgba(0,0,0,1)';
+            ctx.shadowBlur  = 14;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 2;
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 22px Outfit, Arial';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            // Wrap name if long
+
             const name = sq.name;
-            if (name.length > 12) {
-                const words = name.split(' ');
-                const half = Math.ceil(words.length/2);
-                const line1 = words.slice(0,half).join(' ');
+            const words = name.split(' ');
+            if (name.length > 10 && words.length > 1) {
+                // 2 satıra böl
+                const half = Math.ceil(words.length / 2);
+                const line1 = words.slice(0, half).join(' ');
                 const line2 = words.slice(half).join(' ');
-                ctx.fillText(line1, W/2, H - 48, W - 20);
-                ctx.fillText(line2, W/2, H - 26, W - 20);
+                ctx.font = 'bold 42px Outfit, Arial';
+                ctx.fillText(line1, W/2, H - txtH + 10, W - 32);
+                ctx.fillText(line2, W/2, H - txtH + 58, W - 32);
             } else {
-                ctx.fillText(name, W/2, H - 34, W - 20);
+                ctx.font = 'bold 46px Outfit, Arial';
+                ctx.fillText(name, W/2, H - txtH + 34, W - 32);
             }
 
-            // Price
+            // Fiyat
             if (sq.price) {
-                ctx.shadowBlur = 4;
-                ctx.fillStyle = '#ffd700';
-                ctx.font = 'bold 18px Outfit, Arial';
-                ctx.fillText(`${sq.price}₺`, W/2, H - 10, W - 20);
+                ctx.shadowBlur = 8;
+                ctx.fillStyle  = '#ffd700';
+                ctx.font       = 'bold 36px Outfit, Arial';
+                ctx.fillText(`${sq.price}₺`, W/2, H - 22, W - 32);
             }
 
             ctx.shadowBlur = 0;
 
-            // Type icon in stripe
-            const icons = { start:'🏁', jail:'🔒', parking:'🅿️', gotojail:'🚔', tax:'💸', chest:'💰', chance:'🎲', transit:'🚉', property:'' };
-            const icon = icons[sq.type] || '';
+            // Üst şeritte tip ikonu
+            const iconMap = { start:'🏁', jail:'🔒', parking:'🅿️', gotojail:'🚔', tax:'💸', chest:'💰', chance:'🎲', transit:'🚉' };
+            // sq.icon varsa onu kullan, yoksa type'tan bul
+            const icon = sq.icon || iconMap[sq.type] || '';
             if (icon) {
-                ctx.font = '22px serif';
+                ctx.shadowBlur = 0;
+                ctx.font = `${stripeH * 0.72}px serif`;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(icon, W/2, 19);
+                ctx.fillText(icon, W/2, stripeH / 2);
             }
 
             const tex = new THREE.CanvasTexture(canvas);
@@ -309,36 +326,33 @@ function createCardTexture(sq) {
             resolve(tex);
         };
 
-        // Try loading landmark image
+        const drawImageArea = (imgEl) => {
+            if (imgEl) {
+                ctx.save();
+                ctx.roundRect(8, imgY, W - 16, imgH, 12);
+                ctx.clip();
+                ctx.drawImage(imgEl, 8, imgY, W - 16, imgH);
+                ctx.restore();
+            } else {
+                // Emoji fallback
+                ctx.fillStyle = 'rgba(0,0,0,0.3)';
+                ctx.roundRect(8, imgY, W - 16, imgH, 12);
+                ctx.fill();
+                const iconMap2 = { start:'🏁', jail:'🔒', parking:'🅿️', gotojail:'🚔', tax:'💸', chest:'💰', chance:'🎲', transit:'🚉', property:'🏠' };
+                const fallbackIcon = sq.icon || iconMap2[sq.type] || '🏠';
+                ctx.font = `${Math.min(imgH, W) * 0.55}px serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(fallbackIcon, W/2, imgY + imgH/2);
+            }
+            drawText();
+        };
+
+        // Görsel yükle
         const img = new Image();
         img.crossOrigin = 'anonymous';
-        img.onload = () => {
-            // Draw image in middle area
-            ctx.save();
-            ctx.roundRect(8, 44, W-16, H-110, 10);
-            ctx.clip();
-            ctx.drawImage(img, 8, 44, W-16, H-110);
-            ctx.restore();
-            // Dark overlay for readability
-            const overlay = ctx.createLinearGradient(0, H-120, 0, H);
-            overlay.addColorStop(0, 'rgba(0,0,0,0)');
-            overlay.addColorStop(1, `rgba(${Math.max(0,r-40)},${Math.max(0,g-40)},${Math.max(0,b-40)},0.92)`);
-            ctx.fillStyle = overlay;
-            ctx.fillRect(0, H-120, W, 120);
-            drawText();
-        };
-        img.onerror = () => {
-            // No image: draw placeholder icon larger
-            ctx.fillStyle = 'rgba(0,0,0,0.25)';
-            ctx.roundRect(8,44,W-16,H-110,10);
-            ctx.fill();
-            ctx.font = '64px serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            const icons2 = { start:'🏁', jail:'🔒', parking:'🅿️', gotojail:'🚔', tax:'💸', chest:'💰', chance:'🎲', transit:'🚉', property:'🏠' };
-            ctx.fillText(icons2[sq.type]||'🏠', W/2, 44+(H-110)/2);
-            drawText();
-        };
+        img.onload  = () => drawImageArea(img);
+        img.onerror = () => drawImageArea(null);
         img.src = sq.landmark;
     });
 }
